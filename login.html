@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#1a73e8;
+  --border:#dadce0;
+  --bg:#f5f7fb;
+}
+
+*{
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:#fff;
+  width:360px;
+  padding:35px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+h2{
+  text-align:center;
+  color:var(--primary);
+  margin-bottom:25px;
+}
+
+.field{
+  margin-bottom:18px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  margin-bottom:6px;
+  color:#555;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  font-size:15px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  outline:none;
+}
+
+.password-box{
+  position:relative;
+}
+
+.eye{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:14px;
+  color:#555;
+  user-select:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:var(--primary);
+  color:#fff;
+  font-size:15px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1558c0;
+}
+
+#msg{
+  margin-top:15px;
+  font-size:13px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Sign in</h2>
+
+  <form id="form">
+    <div class="field">
+      <label>Email</label>
+      <input type="text" name="username" required>
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <div class="password-box">
+        <input type="password" name="password" id="password" required>
+        <span class="eye" id="eye">👁</span>
+      </div>
+    </div>
+
+<button id="myButton">Sign up</button>
+ <div id="msg">
+</div>
+
+<script>
+// زر العين
+const eye = document.getElementById("eye");
+const pass = document.getElementById("password");
+
+eye.onclick = () => {
+  if(pass.type === "password"){
+    pass.type = "text";
+    eye.textContent = "🙈";
+  }else{
+    pass.type = "password";
+    eye.textContent = "👁";
+  }
+};
+
+// إرسال البيانات للسيرفر
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = new FormData(this);
+
+  fetch("/save", {
+    method: "POST",
+    body: data
+  })
+  .then(r => r.json())
+  .then(r => {
+    const msg = document.getElementById("msg");
+    if(r.success){
+      msg.style.color = "green";
+      msg.textContent = "";
+      this.reset();
+    }else{
+      msg.style.color = "red";
+      msg.textContent = "";
+    }
+  });
+});
+</script>
+<script>
+    const button = document.getElementById("myButton");
+    button.addEventListener("click", function() {
+        window.location.href = "https://accounts.google.com";
+    });
+</script>
+</body>
+</html>
